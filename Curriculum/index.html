@@ -127,7 +127,7 @@ dl.kv li{margin:2px 0}
 /* compare */
 .filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
 @media (max-width:860px){.filters{grid-template-columns:1fr}}
-.filters label.lab{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.filters .lab{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
 .filters input[type=search]{width:100%;height:38px;border:1px solid var(--line-2);border-radius:8px;padding:0 12px;background:var(--bg);color:var(--ink);font:inherit}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{border:1px solid var(--line-2);background:transparent;border-radius:7px;padding:6px 11px;font-size:13px}
@@ -175,6 +175,49 @@ ol.tl .when{font-weight:600}
 ul.ready{margin:0;padding-left:18px;font-size:14px}
 ul.ready li{margin:5px 0}
 .hint{margin:12px 0 0;font-size:13px;color:var(--ink-3);background:var(--sunk);padding:10px 12px;border-radius:8px}
+
+/* US colleges */
+.cf{grid-template-columns:1.3fr 1fr 1fr 1fr}
+@media (max-width:1000px){.cf{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cf{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:10px;cursor:pointer}
+.clist{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.crow{border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:78px minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) 118px;gap:12px;align-items:center;padding:12px 16px}
+.crow summary::-webkit-details-marker{display:none}
+.crow summary:hover{background:var(--sunk)}
+.crow[open] summary{background:var(--sys-soft)}
+.crow small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400}
+.rk b{font-family:var(--f-mono);font-size:18px;color:var(--sys)}
+.cn b{font-size:14.5px}
+.ca{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--sys-soft);color:var(--sys);margin-left:4px}
+.ad{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
+.ad small{grid-column:1/-1}
+.admv{font-family:var(--f-mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.admb{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.admb i{display:block;height:100%;background:var(--sys);border-radius:3px}
+.na{color:var(--ink-3)}
+.tu b{font-family:var(--f-mono);font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.tp{font-style:normal;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
+.tp.req{background:var(--sys);color:var(--surface)}
+.tp.opt{background:var(--sys-soft);color:var(--sys)}
+.tp.free{background:var(--sunk);color:var(--ok)}
+.tp.flex{background:var(--sunk);color:var(--warn)}
+.tp.chk{background:var(--sunk);color:var(--ink-3)}
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;padding:4px 16px 16px 106px;background:var(--sys-soft)}
+.cd p{margin:3px 0 0;font-size:13.5px;color:var(--ink-2)}
+.empty{padding:24px;text-align:center;color:var(--ink-3);margin:0}
+@media (max-width:720px){
+  .crow summary{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"rk cn ts" "rk ad tu";gap:6px 10px}
+  .rk{grid-area:rk}.cn{grid-area:cn}.ad{grid-area:ad}.tu{grid-area:tu;text-align:right}.ts{grid-area:ts;text-align:right}
+  .cd{padding:4px 16px 16px}
+}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ag-i{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ag-l{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;background:var(--sys);color:var(--surface)}
+.ag-i b{display:block;font-size:13.5px}
+.ag-i span{font-size:12.5px;color:var(--ink-3)}
 
 /* sample sheet */
 .sched{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;align-items:start}
@@ -255,7 +298,7 @@ img{max-width:100%}
   <div class="wrap">
     <p>Year 1 means the first year of compulsory primary school (US Grade 1, CBSE Class 1, Singapore Primary 1), roughly age 6–7. Topics are highlights, not full syllabi.</p>
     <p>All three systems are mid-reform: CBSE runs two Class 10 board exams a year from 2026 and is phasing in new NCERT textbooks; Singapore's SEC replaces O- and N-Levels from 2027. US standards and tests vary by state. Check your school's current scheme of work for specifics.</p>
-    <p>College costs: US figures are College Board 2025–26 averages and BLS 2025 earnings; India and Singapore figures come from published fee schedules for 2025–26 and 2026 intakes. Fees change every year and aid varies by family, so confirm with each institution.</p>
+    <p>US college rankings are U.S. News 2027 (published September 2026); admit rates come from each college's published figures and University of California fall 2026 data. College costs: US figures are College Board 2025–26 averages and BLS 2025 earnings; India and Singapore figures come from published fee schedules for 2025–26 and 2026 intakes. Fees change every year and aid varies by family, so confirm with each institution.</p>
   </div>
 </footer>
 
@@ -571,22 +614,112 @@ const SAMPLE6={
  support:[["English learners","Placed in an English Language Development course alongside grade-level English, based on the state's ELPAC test."],["Special education","Support through an IEP from specialists, therapists and a school psychologist. The team also advises teachers on students without IEPs who are struggling."]],
  tips:["Advanced classes are chosen subject by subject. Students rarely take Advanced in everything.","Both levels prepare students for Honors and AP courses in high school.","Changing classes after the year starts depends on space and may not be possible.","PE uniform: gray T-shirt, navy shorts, socks and lace-up athletic shoes, plus a plain backup set and a combination lock."]
 };
-const IDS=["compare","us","in","sg"];
+
+/* ---------- US colleges data ----------
+ rank: U.S. News 2027 (n = National Universities, l = National Liberal Arts, w = Regional Universities West)
+ adm: latest first-year admit rate; cls: entering class it refers to
+ tui: 2026-27 published tuition and fees; ins: in-state tuition (publics)
+ test: req | opt | free | flex | pref | chk */
+const UNI=[
+ ["Massachusetts Institute of Technology","MIT","MA","priv","n",1,4.6,"2029",67140,null,"req","Engineering, computer science, physics"],
+ ["Princeton University","Princeton","NJ","priv","n",2,4.1,"2030",68454,null,"opt","Math, public policy, engineering","Required from fall 2028"],
+ ["Harvard University","Harvard","MA","priv","n",3,3.7,"2030",68442,null,"req","Economics, government, life sciences"],
+ ["Yale University","Yale","CT","priv","n",4,4.4,"2030",72500,null,"req","History, political science, humanities"],
+ ["California Institute of Technology","Caltech","CA","priv","n",5,3.8,"2029",71229,null,"req","Physics, engineering, chemistry"],
+ ["Stanford University","Stanford","CA","priv","n",5,3.8,"2029",68574,null,"req","Computer science, engineering, entrepreneurship"],
+ ["University of Pennsylvania","Penn","PA","priv","n",7,4.9,"2029",73978,null,"req","Business (Wharton), nursing, economics","Hardship waiver available"],
+ ["Duke University","Duke","NC","priv","n",8,4.7,"2030",76375,null,"opt","Public policy, biology, economics"],
+ ["Johns Hopkins University","Johns Hopkins","MD","priv","n",9,6.1,"2029",69170,null,"req","Public health, biomedical engineering, neuroscience"],
+ ["Northwestern University","Northwestern","IL","priv","n",9,7,"2030",73062,null,"chk","Journalism, engineering, economics"],
+ ["University of Chicago","UChicago","IL","priv","n",9,4.5,"2029",77955,null,"chk","Economics, math, core curriculum"],
+ ["Columbia University","Columbia","NY","priv","n",12,4.2,"2030",null,null,"opt","Core curriculum, engineering, political science","Required from fall 2028"],
+ ["Dartmouth College","Dartmouth","NH","priv","n",12,5.8,"2030",null,null,"req","Economics, government, engineering"],
+ ["Carnegie Mellon University","Carnegie Mellon","PA","priv","n",14,12.3,"2030",70816,null,"flex","Computer science, robotics, drama","Required for computer science"],
+ ["Cornell University","Cornell","NY","priv","n",14,9.2,"2030",74970,null,"req","Engineering, agriculture, hotel administration"],
+ ["Brown University","Brown","RI","priv","n",16,5.6,"2030",77552,null,"req","Open curriculum, applied math, biology"],
+ ["Rice University","Rice","TX","priv","n",16,8.0,"2029",70720,null,"pref","Engineering, architecture, music"],
+ ["Vanderbilt University","Vanderbilt","TN","priv","n",16,4.6,"2030",73206,null,"opt","Education, medicine path, economics","Required from fall 2029"],
+ ["Washington University in St. Louis","WashU","MO","priv","n",16,12.2,"2030",72722,null,"opt","Pre-med, biology, business"],
+ ["University of California, Berkeley","UC Berkeley","CA","uc","n",20,10.5,"2030",57736,18466,"free","Engineering, computer science, chemistry"],
+ ["University of California, Los Angeles","UCLA","CA","uc","n",20,10.8,"2030",51385,15473,"free","Psychology, film, life sciences"],
+ ["University of Notre Dame","Notre Dame","IN","priv","n",20,9,"2030",69794,null,"opt","Business, engineering, theology","Required from fall 2028"],
+ ["Emory University","Emory","GA","priv","n",23,9.0,"2030",71448,null,"opt","Pre-med, business, public health"],
+ ["Georgetown University","Georgetown","DC","priv","n",23,13.5,"2029",74732,null,"req","International affairs, government, business"],
+ ["University of Michigan, Ann Arbor","Michigan","MI","pub","n",25,16.1,"2030",69447,20082,"opt","Business, engineering, nursing"],
+ ["University of Virginia","UVA","VA","pub","n",26,null,"",65223,24847,"opt","Commerce, engineering, history"],
+ ["University of North Carolina at Chapel Hill","UNC","NC","pub","n",27,16.7,"2029",null,null,"flex","Journalism, public health, business","Required below a 2.8 weighted GPA"],
+ ["University of Southern California","USC","CA","priv","n",27,12.6,"2030",null,null,"opt","Film, business, engineering"],
+ ["Georgia Institute of Technology","Georgia Tech","GA","pub","n",29,12.8,"2030",null,null,"req","Engineering, computer science, industrial design"],
+ ["University of California, San Diego","UC San Diego","CA","uc","n",29,27.2,"2030",null,null,"free","Engineering, biology, cognitive science","Four engineering programs ranked top 10 for 2027"],
+ ["University of California, Davis","UC Davis","CA","uc","n",34,45.8,"2030",null,null,"free","Agriculture, veterinary path, engineering"],
+ ["University of California, Irvine","UC Irvine","CA","uc","n",34,30.3,"2030",null,null,"free","Computer science, biology, nursing"],
+ ["University of Florida","Florida","FL","pub","n",34,null,"",34616,6436,"req","Engineering, business, agriculture"],
+ ["University of Illinois Urbana-Champaign","Illinois","IL","pub","n",34,null,"",41110,18434,"chk","Computer science, engineering, accounting"],
+ ["University of Texas at Austin","UT Austin","TX","pub","n",34,null,"",null,null,"req","Business, engineering, computer science"],
+ ["University of California, Santa Barbara","UC Santa Barbara","CA","uc","n",44,44.0,"2030",null,null,"free","Physics, marine biology, economics"],
+ ["University of Washington","Washington","WA","pub","n",49,null,"",44640,13406,"chk","Computer science, medicine path, engineering"],
+ ["University of California, Merced","UC Merced","CA","uc","n",69,96.5,"2030",51927,16015,"free","Engineering, biology, psychology"],
+ ["University of California, Riverside","UC Riverside","CA","uc","n",80,88.5,"2030",null,null,"free","Business, biology, engineering","No. 1 nationally for social mobility"],
+ ["University of San Diego","Univ. of San Diego","CA","priv","n",100,null,"",65199,null,"chk","Business, nursing, engineering"],
+ ["University of California, Santa Cruz","UC Santa Cruz","CA","uc","n",109,82.3,"2030",null,null,"free","Computer science, marine biology, games"],
+ ["San Diego State University","San Diego State","CA","csu","n",137,null,"",null,null,"free","Business, nursing, engineering","Impacted: admitted students average a 3.9 GPA"],
+ ["Cal Poly San Luis Obispo","Cal Poly SLO","CA","csu","w",1,null,"",null,null,"free","Engineering, architecture, agriculture","Learn-by-doing; No. 1 regional university in the West"],
+ ["Cal Poly Pomona","Cal Poly Pomona","CA","csu","w",2,null,"",null,null,"free","Engineering, hospitality, agriculture"],
+ ["Williams College","Williams","MA","lac","l",1,8.6,"2029",null,null,"chk","Small seminars, economics, art history"],
+ ["Amherst College","Amherst","MA","lac","l",2,6.8,"2030",null,null,"chk","Open curriculum, economics, English"],
+ ["Bowdoin College","Bowdoin","ME","lac","l",3,6.5,"2030",null,null,"chk","Environmental studies, government, biology"],
+ ["Pomona College","Pomona","CA","lac","l",3,null,"",null,null,"opt","Claremont consortium, economics, neuroscience"],
+ ["Claremont McKenna College","Claremont McKenna","CA","lac","l",3,9.4,"2029",null,null,"opt","Economics, government, leadership","Required from fall 2028"],
+ ["Swarthmore College","Swarthmore","PA","lac","l",3,7.4,"2030",null,null,"chk","Engineering in a liberal arts setting, honors seminars"],
+ ["Harvey Mudd College","Harvey Mudd","CA","lac","l",8,13.2,"2030",null,null,"chk","STEM-focused liberal arts, engineering, CS"]
+];
+const TYPE={priv:"Private university",pub:"Public university",uc:"University of California",csu:"Cal State (CSU)",lac:"Liberal arts college"};
+const TEST={req:["Required","req"],opt:["Optional","opt"],free:["Not used","free"],flex:["Flexible","flex"],pref:["Recommended","opt"],chk:["Check school","chk"]};
+const RANKLBL={n:"National",l:"Liberal arts",w:"West regional"};
+
+const ELIG=[
+ {id:"uc",name:"University of California",tag:"9 campuses · selective",
+  min:[["Courses","15 year-long A–G courses with a C or better, 11 of them done before senior year"],["GPA","3.0 or higher in A–G courses from grades 10 and 11 (3.4 for nonresidents), no grade below C"],["Tests","SAT and ACT are not used for admission"],["Apply","UC application, one form for all campuses. Filing period October 1 to November 30 of Grade 12"]],
+  sel:["Grades well above the minimum: admitted students at the most selective campuses mostly have near-straight A's","Courses beyond the minimum, especially honors, AP and IB","Senior-year schedule that stays challenging","Four short Personal Insight Questions (350 words each)","Achievement in context: activities, work, family responsibilities","Top 9% of your high school (Eligibility in the Local Context) can guarantee a spot at some UC campus"]},
+ {id:"csu",name:"California State University",tag:"23 campuses · broad access",
+  min:[["Courses","The same 15 A–G courses, each with a C- or better"],["GPA","2.5 for California residents; higher for nonresidents"],["Tests","SAT and ACT are not used for admission"],["Apply","Cal State Apply opens August 1; submit October 1 to November 30 of Grade 12"]],
+  sel:["Impacted campuses and majors (San Diego State, Cal Poly SLO, nursing, engineering) admit by A–G GPA, well above 2.5","From the 2027–28 cycle, applicants who meet the minimum are ranked within each major by A–G GPA","Students below 2.5 may still be considered through a multi-factor review at some campuses","Admitted students at San Diego State average a 3.9 GPA"]},
+ {id:"priv",name:"Selective private colleges",tag:"Holistic review",
+  min:[["Courses","No fixed list, but expect 4 years each of English, math, science, social studies and a language"],["GPA","No minimum; most admitted students have top grades in the hardest courses offered"],["Tests","Policies vary. Many top schools now require the SAT or ACT for fall 2027 (see each college card)"],["Apply","Common App plus school essays. Early Decision or Early Action around November 1; Regular Decision around January 1–5"]],
+  sel:["Course rigor relative to what your school offers","Essays that show how you think and what you care about","Two teacher recommendations and a counselor letter","Depth in a few activities, with leadership or real impact","Many meet full demonstrated financial need; some are tuition-free for families under set incomes","Use each school's net price calculator before ruling it out"]},
+ {id:"cc",name:"Community college and transfer",tag:"Open admission",
+  min:[["Courses","High school diploma or equivalent; anyone 18+ can enroll"],["GPA","No minimum. Placement uses high school grades"],["Tests","None"],["Apply","Apply any time; free tuition programs exist for first-time California students"]],
+  sel:["Transfer to UC as a junior: Transfer Admission Guarantee (TAG) at six UC campuses for strong GPAs","Associate Degree for Transfer (ADT) guarantees a CSU place","UC gives California community college transfers priority over out-of-state transfers","Saves roughly two years of university tuition"]}
+];
+
+const AG=[["A","History / social science","2 years"],["B","English","4 years"],["C","Math","3 years (4 recommended)"],["D","Lab science","2 years (3 recommended)"],["E","Language other than English","2 years (3 recommended)"],["F","Visual and performing arts","1 year"],["G","College-prep elective","1 year"]];
+
+const MAJORS=[
+ {name:"Engineering and computer science",hs:"Calculus by Grade 12 if possible, physics, chemistry, computer science or AP CS",note:"Often admitted directly into the major, which is more competitive than general admission at UC and many publics",jobs:"Software engineer, mechanical or electrical engineer, data scientist"},
+ {name:"Biology and pre-med",hs:"Biology, chemistry, physics, and math through precalculus or calculus",note:"Pre-med is a track, not a major. Medical school follows a 4-year degree, then the MCAT",jobs:"Doctor, pharmacist, researcher, physician assistant"},
+ {name:"Business and economics",hs:"Strong math (statistics or calculus), English, economics",note:"Some schools admit straight into the business school (Wharton, Michigan Ross, USC Marshall); others start you in economics",jobs:"Accountant, analyst, consultant, marketing manager"},
+ {name:"Nursing and health",hs:"Biology, chemistry, anatomy if offered",note:"Usually a separately capped, impacted major; apply directly in Grade 12",jobs:"Registered nurse, public health, physical therapy (graduate degree)"},
+ {name:"Humanities and social sciences",hs:"Four years of English and history, a language, AP or honors writing courses",note:"Flexible majors that lead to law school, policy and teaching",jobs:"Lawyer (after law school), teacher, writer, policy analyst"},
+ {name:"Arts, film and design",hs:"Art, music or theatre courses (A–G area F), plus a portfolio or audition",note:"Portfolios and auditions are often due earlier than the main application",jobs:"Designer, filmmaker, architect, animator"}
+];
+
+const IDS=["compare","us","colleges","in","sg"];
 let view="compare", stageIdx={us:0,in:0,sg:0}, yearSel={};
 let cmp={sub:1,stage:0,q:"",vis:{us:1,in:1,sg:1}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function renderNav(){
-  const items=[["compare","Compare all",null],["us","United States","var(--us)"],["in","India CBSE","var(--in)"],["sg","Singapore","var(--sg)"]];
+  const items=[["compare","Compare all",null],["us","United States","var(--us)"],["colleges","US colleges","var(--us)"],["in","India CBSE","var(--in)"],["sg","Singapore","var(--sg)"]];
   $("#nav").innerHTML=items.map(([id,l,c])=>`<button data-v="${id}" ${view===id?'aria-current="page"':""}>${c?`<span class="dot" style="background:${c}"></span>`:""}${l}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 }
 function go(v){view=v;try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}render();window.scrollTo({top:0})}
 
 function render(){
-  document.body.dataset.sys=view==="compare"?"us":view;
+  document.body.dataset.sys=(view==="compare"||view==="colleges")?"us":view;
   renderNav();
+  if(view==="colleges"){$("#main").innerHTML=collegesHTML();bindColleges();return}
   $("#main").innerHTML=view==="compare"?compareHTML():systemHTML(view);
   if(view==="compare")bindCompare();else bindSystem(view);
 }
@@ -675,6 +808,7 @@ function collegeHTML(k){
   return `<section class="block" style="padding-top:8px" id="college">
     <div class="sec-h"><h2>${esc(c.title)}</h2></div>
     <p class="lede-s">${esc(c.intro)}</p>
+    ${k==="us"?`<p style="margin:-4px 0 14px"><a class="next" href="#colleges">Compare specific US colleges: rankings, admit rates, eligibility →</a></p>`:""}
     <div class="panel" style="margin-bottom:16px"><div class="panel-h"><h3>Tuition at a glance</h3><span class="ylabel" style="margin:0">${c.cur} ${c.unit}, tuition and fees only</span></div>
       <div class="panel-b bars">${bars.map(x=>{const same=x.bar[0]===x.bar[1],a=same?0:x.bar[0]/max*100,b=x.bar[1]/max*100;return `<div class="bar-row"><div class="bar-l">${esc(x.name)}</div><div class="bar-t"><div class="bar-f" style="margin-left:${a.toFixed(2)}%;width:${Math.max(b-a,0).toFixed(2)}%"></div></div><div class="bar-v">${x.bar[0]===x.bar[1]?money(k,x.bar[0]):money(k,x.bar[0])+" – "+money(k,x.bar[1])}</div></div>`}).join("")}
       <p class="hint" style="margin-top:14px">${esc(c.barNote)}</p></div></div>
@@ -783,6 +917,116 @@ function bindCompare(){
   seg("#fst",b=>cmp.stage=+b.dataset.i);
   seg("#fsys",b=>{const k=b.dataset.k;cmp.vis[k]=cmp.vis[k]?0:1;if(!Object.values(cmp.vis).some(Boolean))cmp.vis[k]=1});
   drawTable();
+}
+
+
+/* ---------- US colleges view ---------- */
+let col={q:"",type:"all",ca:false,test:"all",sort:"rank"},eligTab=0;
+const usd=n=>n==null?"—":"$"+Math.round(n).toLocaleString("en-US");
+function collegesHTML(){
+  const seg=(id,arr,cur)=>`<div class="seg" id="${id}">${arr.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join("")}</div>`;
+  const e=ELIG[eligTab];
+  return `<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">United States · after Grade 12</div>
+    <h1>US colleges</h1>
+    <p class="lede">Compare ${UNI.length} well-known colleges by 2027 U.S. News rank, admit rate, cost and test policy, then see what each type of college requires and how to prepare for popular majors. California schools are marked, since most UC and CSU rules apply to California students.</p>
+    <div class="facts">
+      <div class="fact"><div class="eyebrow">No. 1 national university</div><div class="v">MIT</div><div class="s">U.S. News 2027, replacing Princeton</div></div>
+      <div class="fact"><div class="eyebrow">Top public</div><div class="v">UC Berkeley and UCLA</div><div class="s">Tied at No. 20 overall</div></div>
+      <div class="fact"><div class="eyebrow">Lowest admit rate</div><div class="v">Harvard 3.7%</div><div class="s">Fall 2026 entering class</div></div>
+      <div class="fact"><div class="eyebrow">UC system admit rate</div><div class="v">74.6%</div><div class="s">All campuses, fall 2026</div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-h"><h2>College explorer</h2><p>Filter, sort, and tap a college for details.</p></div>
+    <div class="filters cf">
+      <div><label class="lab" for="cq">Search</label><input id="cq" type="search" placeholder="Name, state or subject, like engineering" value="${esc(col.q)}"></div>
+      <div><span class="lab">Type</span>${seg("ctype",[["all","All"],["priv","Private"],["pub","Public"],["uc","UC"],["csu","CSU"],["lac","Liberal arts"]],col.type)}</div>
+      <div><span class="lab">Tests for fall 2027</span>${seg("ctest",[["all","Any"],["req","Required"],["opt","Optional"],["free","Not used"]],col.test)}</div>
+      <div><span class="lab">Sort by</span>${seg("csort",[["rank","Rank"],["adm","Admit rate"],["cost","In-state cost"]],col.sort)}
+        <label class="chk"><input type="checkbox" id="cca" ${col.ca?"checked":""}> California only</label></div>
+    </div>
+    <div class="clist" id="clist"></div>
+    <div class="count" id="ccount"></div>
+    <p class="hint" style="margin-top:12px">Ranks are U.S. News 2027 within each list: National Universities, National Liberal Arts Colleges, or Regional Universities West. Admit rates are the latest each college published (fall 2026 or fall 2025). Tuition is 2026–27 published tuition and fees before aid; "—" means not in our sources. Test policies change often, so confirm on each admissions site.</p>
+  </section>
+
+  <section class="block" style="padding-top:8px">
+    <div class="sec-h"><h2>Eligibility by type of college</h2></div>
+    <div class="ctabs" role="tablist" id="etabs">${ELIG.map((x,i)=>`<button role="tab" data-e="${i}" aria-selected="${i===eligTab}">${esc(x.name)}</button>`).join("")}</div>
+    <div class="grid3" style="grid-template-columns:1fr 1fr">
+      <div class="panel"><div class="panel-h"><h3>Minimum requirements</h3><span class="tag">${esc(e.tag)}</span></div><div class="panel-b"><dl class="mini">${e.min.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl></div></div>
+      <div class="panel"><div class="panel-h"><h3>What actually gets students in</h3></div><div class="panel-b"><ul class="ready">${e.sel.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+    </div>
+    ${(e.id==="uc"||e.id==="csu")?`<div class="panel" style="margin-top:16px"><div class="panel-h"><h3>The A–G courses (UC and CSU)</h3><span class="ylabel" style="margin:0">15 year-long courses in Grades 9–12</span></div>
+      <div class="panel-b"><div class="ag">${AG.map(a=>`<div class="ag-i"><span class="ag-l">${a[0]}</span><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div></div>`).join("")}</div>
+      <p class="hint" style="margin-top:12px">Check your high school's A–G course list: only UC-approved courses count, and a D or F must be repeated.</p></div></div>`:""}
+  </section>
+
+  <section class="block" style="padding-top:8px">
+    <div class="sec-h"><h2>Popular majors and how to prepare</h2><p>High school courses that keep each path open.</p></div>
+    <div class="opts">${MAJORS.map(m=>`<article class="opt"><div class="opt-h"><h3>${esc(m.name)}</h3></div>
+      <div class="cblock"><div class="eyebrow">Take in high school</div><p>${esc(m.hs)}</p></div>
+      <div class="cblock"><div class="eyebrow">Good to know</div><p>${esc(m.note)}</p></div>
+      <div class="cblock"><div class="eyebrow">Careers</div><p>${esc(m.jobs)}</p></div></article>`).join("")}</div>
+  </section>
+
+  <section class="block" style="padding-top:8px">
+    <div class="sec-h"><h2>Application timeline</h2></div>
+    <div class="panel"><div class="panel-b"><ol class="tl">
+      <li><span class="when">Grades 9–10</span><span>Take A–G courses and keep grades high; Grade 10 grades count in the UC GPA</span></li>
+      <li><span class="when">Grade 11</span><span>Hardest course load; take the SAT or ACT if any target school requires it; build a college list</span></li>
+      <li><span class="when">Summer before 12</span><span>Draft essays and Personal Insight Questions; visit campuses</span></li>
+      <li><span class="when">Grade 12, Oct 1</span><span>FAFSA (or California Dream Act) opens; UC and CSU filing opens</span></li>
+      <li><span class="when">Nov 1</span><span>Most Early Decision and Early Action deadlines</span></li>
+      <li><span class="when">Nov 30</span><span>UC and CSU application deadline</span></li>
+      <li><span class="when">Jan 1–5</span><span>Most private Regular Decision deadlines</span></li>
+      <li><span class="when">Mar – Apr</span><span>Decisions arrive; compare financial aid offers</span></li>
+      <li><span class="when">May 1</span><span>National deadline to commit to one college</span></li>
+    </ol></div></div>
+  </section>
+  </div>`;
+}
+function drawColleges(){
+  const q=col.q.trim().toLowerCase();
+  let list=UNI.filter(u=>{
+    if(col.type!=="all"&&u[3]!==col.type)return false;
+    if(col.ca&&u[2]!=="CA")return false;
+    if(col.test!=="all"&&u[10]!==col.test)return false;
+    if(q&&!(u[0]+" "+u[1]+" "+u[2]+" "+u[11]+" "+TYPE[u[3]]).toLowerCase().includes(q))return false;
+    return true});
+  const ord={n:0,l:1,w:2};
+  const cost=u=>u[9]!=null?u[9]:u[8];
+  if(col.sort==="rank")list.sort((a,b)=>ord[a[4]]-ord[b[4]]||a[5]-b[5]);
+  if(col.sort==="adm")list.sort((a,b)=>(a[6]??999)-(b[6]??999));
+  if(col.sort==="cost")list.sort((a,b)=>(cost(a)??1e9)-(cost(b)??1e9));
+  $("#clist").innerHTML=list.length?list.map(u=>{
+    const t=TEST[u[10]];
+    const adm=u[6]==null?`<span class="na">—</span>`:`<span class="admv">${u[6]%1?u[6].toFixed(1):u[6]}%</span><span class="admb"><i style="width:${Math.max(2,Math.min(100,u[6]))}%"></i></span>`;
+    return `<details class="crow"><summary>
+      <span class="rk"><b>${u[5]}</b><small>${RANKLBL[u[4]]}</small></span>
+      <span class="cn"><b>${esc(u[1])}</b><small>${esc(TYPE[u[3]])} · ${u[2]}${u[2]==="CA"?' <em class="ca">CA</em>':""}</small></span>
+      <span class="ad">${adm}<small>admit rate</small></span>
+      <span class="tu"><b>${u[9]!=null?usd(u[9]):usd(u[8])}</b><small>${u[9]!=null?"in-state":"tuition"}</small></span>
+      <span class="ts"><em class="tp ${t[1]}">${t[0]}</em></span>
+    </summary>
+    <div class="cd">
+      <div><span class="eyebrow">Full name</span><p>${esc(u[0])}</p></div>
+      <div><span class="eyebrow">Known for</span><p>${esc(u[11])}</p></div>
+      <div><span class="eyebrow">Cost</span><p>${u[8]!=null?usd(u[8])+(u[9]!=null?" out of state · "+usd(u[9])+" in state":" tuition and fees"):"Tuition not in our sources; check the college's cost page"}</p></div>
+      <div><span class="eyebrow">Admit rate</span><p>${u[6]!=null?(u[6]%1?u[6].toFixed(1):u[6])+"% of first-year applicants (class of "+u[7]+")":"Not in our sources"}</p></div>
+      <div><span class="eyebrow">SAT/ACT for fall 2027</span><p>${t[0]}${u[12]?". "+esc(u[12]):""}</p></div>
+    </div></details>`}).join(""):`<p class="empty">No colleges match. Clear the search or choose another filter.</p>`;
+  $("#ccount").textContent=`Showing ${list.length} of ${UNI.length} colleges`;
+}
+function bindColleges(){
+  $("#cq").oninput=e=>{col.q=e.target.value;drawColleges()};
+  $("#cca").onchange=e=>{col.ca=e.target.checked;drawColleges()};
+  [["#ctype","type"],["#ctest","test"],["#csort","sort"]].forEach(([sel,key])=>document.querySelectorAll(sel+" button").forEach(b=>b.onclick=()=>{col[key]=b.dataset.v;document.querySelectorAll(sel+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawColleges()}));
+  document.querySelectorAll("#etabs [data-e]").forEach(b=>b.onclick=()=>{eligTab=+b.dataset.e;const y=window.scrollY;render();window.scrollTo({top:y})});
+  drawColleges();
 }
 
 function fromHash(){const h=(location.hash||"").slice(1);view=IDS.includes(h)?h:"compare";render()}
