@@ -10,5 +10,6 @@ Interactive study lessons, published with GitHub Pages.
 - `Memory/` Computer Memory: interactive technical reference. Fundamentals (hierarchy, DRAM internals, DDR, lanes, 2×16 / 4×16, phone vs PC) plus a sourced industry reference (technology map, standards status, modules, timings, ECC, HBM/CXL, market, A–Z glossary). Open `Memory/index.html`.
 - `PCIe/` Interactive guide to PCI Express: topology, lanes, generations 1.0 to 8.0, form factors, PCIe in phones, and NVMe card testing with LTSSM loopback, a simulated BER bench and Linux commands. Open `PCIe/index.html`. `PCIe/evolution.html` is an interactive lesson on how the protocol changed from 1.0 to 8.0 (signalling, encoding, equalization, packets, reliability) with a quiz.
 - `Satellite/` Design and analysis of PhoneSat-LTE, a 12U CubeSat that photographs Earth and sends the picture directly to an unmodified LTE phone: requirements, architecture trade, budgets, drawings, test plan, licensing and schedule. Open `Satellite/index.html`.
+- `Engineering/` TN Engineering Compass: an engineering career and study advisor focused on Tamil Nadu, with jobs and branches, entrance exams and scores, colleges, a TNEA cutoff calculator, a branch finder, a Class 11 to first-job roadmap and the state job outlook. Open `Engineering/index.html`.
 
 The site is plain static files with no build step.

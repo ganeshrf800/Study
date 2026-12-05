@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tamil Nadu focused engineering career and study guide: jobs and branches, entrance exams and scores, colleges, a TNEA cutoff calculator, a branch finder and a roadmap from Class 11 to the first job.">
+<link rel="stylesheet" href="../back.css">
+<script src="../theme.js"></script>
+<title>TN Engineering Compass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a counselling-desk notebook — sticky tab rail, one working panel at a time, numbers set in mono like a mark sheet */
+:root{
+  --bg:#f5f7f4; --surface:#ffffff; --ink:#14231f; --muted:#56655f; --line:#d9e1dc;
+  --teal:#0e6b5c; --teal-soft:#dcefe9; --marigold:#d98a0b; --marigold-soft:#fbefd7;
+  --rise:#127a46; --rise-soft:#ddf2e6; --steady:#3b5b9a; --steady-soft:#e3e9f6; --cool:#9a4a2e; --cool-soft:#f6e4dc;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Public Sans", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1715; --surface:#16211e; --ink:#e6eeea; --muted:#9aaba4; --line:#2a3a35;
+  --teal:#4fc2ab; --teal-soft:#173a33; --marigold:#f2b544; --marigold-soft:#3a2d12;
+  --rise:#5fd394; --rise-soft:#163a27; --steady:#93aee6; --steady-soft:#1e2a44; --cool:#e79a7c; --cool-soft:#3d241b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1715; --surface:#16211e; --ink:#e6eeea; --muted:#9aaba4; --line:#2a3a35;
+  --teal:#4fc2ab; --teal-soft:#173a33; --marigold:#f2b544; --marigold-soft:#3a2d12;
+  --rise:#5fd394; --rise-soft:#163a27; --steady:#93aee6; --steady-soft:#1e2a44; --cool:#e79a7c; --cool-soft:#3d241b; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,4vw,28px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+
+header.hero{padding-block:28px 18px}
+.hero .study-nav{margin-bottom:16px}
+.hero .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end}
+.hero p.lede{color:var(--muted);max-width:60ch;margin-top:12px;font-size:16px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.formula .eq{font-family:var(--f-mono);font-size:clamp(15px,2.6vw,19px);margin-top:6px}
+.formula .eq b{color:var(--marigold)}
+.formula small{display:block;color:var(--muted);margin-top:8px;font-size:13px}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{font:600 14px var(--f-body);background:none;border:0;color:var(--muted);padding:13px 12px;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--marigold)}
+
+main{padding-block:26px 40px}
+section.panel{display:grid;gap:20px}
+.intro{color:var(--muted);max-width:68ch}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.field{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin-top:12px}
+.field label{font-weight:600}
+.field input[type=range]{width:100%;accent-color:var(--teal)}
+.field input[type=number]{width:56px;font:600 15px var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right}
+.score{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.score .big{font:700 clamp(44px,9vw,64px) var(--f-mono);color:var(--teal);line-height:1}
+.score .of{font:500 18px var(--f-mono);color:var(--muted)}
+.meter{height:10px;background:var(--line);border-radius:5px;margin-top:12px;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:5px}
+.band{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:999px;font-weight:600;font-size:13px;background:var(--marigold-soft);color:var(--ink)}
+.chances{display:grid;gap:8px;margin-top:10px}
+.chance{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;align-items:center}
+.chance .nm{font-weight:600}
+.chance .br{color:var(--muted);font-size:13px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.p-good{background:var(--rise-soft);color:var(--rise)}
+.p-mid{background:var(--marigold-soft);color:var(--marigold)}
+.p-low{background:var(--cool-soft);color:var(--cool)}
+.note{font-size:13px;color:var(--muted)}
+
+/* careers */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 13px var(--f-body);padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.out{font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.o-rise{background:var(--rise-soft);color:var(--rise)}
+.o-steady{background:var(--steady-soft);color:var(--steady)}
+.o-cool{background:var(--cool-soft);color:var(--cool)}
+.kv{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.kv dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:4px;background:var(--teal-soft);color:var(--ink)}
+details.more summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px}
+details.more p{margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td .mono{font-size:13px}
+.tn{display:inline-block;font-size:11px;font-weight:700;color:var(--marigold);border:1px solid var(--marigold);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:middle}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+
+/* roadmap */
+.road{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font:700 15px var(--f-mono);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--bg)}
+.step::after{content:"";position:absolute;left:17px;top:38px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::after{display:none}
+.step .when{font:600 12px var(--f-mono);color:var(--marigold);letter-spacing:.04em}
+.step ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+
+/* advisor */
+.q{display:grid;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.result{border-left:4px solid var(--marigold);padding:6px 0 6px 14px}
+.result ol{margin:8px 0 0;padding-left:20px}
+.result li{margin-bottom:6px}
+
+/* trends */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat .n{font:700 30px var(--f-mono);color:var(--teal);line-height:1.1}
+.stat p{color:var(--muted);font-size:14px;margin-top:6px}
+.hubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.hub h3{font-size:16px}
+.hub p{font-size:14px;color:var(--muted);margin-top:4px}
+.hub .tags{margin-top:8px}
+
+footer{border-top:1px solid var(--line);padding-block:20px 30px;font-size:13px;color:var(--muted)}
+footer ul{padding-left:18px;margin:8px 0 0}
+
+@media (max-width:760px){
+  .hero .grid,.calc{grid-template-columns:1fr}
+  .field{grid-template-columns:90px 1fr 56px}
+}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width .3s ease}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <a class="study-back" href="../">← Study home</a>
+      <div class="eyebrow">Career &amp; study advisor · Tamil Nadu focus · 2026–27 admissions</div>
+      <h1>Which engineering path fits you, and what it takes to get in</h1>
+      <p class="lede">Jobs that are growing in Tamil Nadu and across India, the branches that lead to them, the exams and scores that open each college, and a step-by-step plan from Class 11 to your first job.</p>
+    </div>
+    <div class="formula">
+      <div class="eyebrow">TNEA cutoff formula</div>
+      <div class="eq">Maths + <b>Physics ÷ 2</b> + <b>Chemistry ÷ 2</b> = <span class="mono">/200</span></div>
+      <small>TNEA has no entrance test. Your Class 12 marks decide your rank. Ties go to the higher Maths mark.</small>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" id="t-calc" aria-selected="true" data-p="calc">TNEA calculator</button>
+    <button role="tab" id="t-careers" aria-selected="false" data-p="careers">Jobs &amp; branches</button>
+    <button role="tab" id="t-exams" aria-selected="false" data-p="exams">Exams</button>
+    <button role="tab" id="t-colleges" aria-selected="false" data-p="colleges">Colleges</button>
+    <button role="tab" id="t-advisor" aria-selected="false" data-p="advisor">Find my branch</button>
+    <button role="tab" id="t-road" aria-selected="false" data-p="road">Roadmap</button>
+    <button role="tab" id="t-future" aria-selected="false" data-p="future">TN job outlook</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- CALCULATOR -->
+<section class="panel" id="p-calc">
+  <div>
+    <h2>Work out your TNEA cutoff</h2>
+    <p class="intro" style="margin-top:6px">Move the sliders to your expected or actual Class 12 marks (out of 100). The list shows where that cutoff has typically landed in recent years for Open Category (OC) students.</p>
+  </div>
+  <div class="calc">
+    <div class="box">
+      <div class="field"><label for="m">Mathematics</label><input type="range" id="m" min="0" max="100" value="96"><input type="number" id="mn" min="0" max="100" value="96" aria-label="Maths mark"></div>
+      <div class="field"><label for="p">Physics</label><input type="range" id="p" min="0" max="100" value="92"><input type="number" id="pn" min="0" max="100" value="92" aria-label="Physics mark"></div>
+      <div class="field"><label for="c">Chemistry</label><input type="range" id="c" min="0" max="100" value="94"><input type="number" id="cn" min="0" max="100" value="94" aria-label="Chemistry mark"></div>
+      <div style="margin-top:20px" class="eyebrow">Your cutoff</div>
+      <div class="score"><span class="big" id="cut">189.0</span><span class="of">/ 200</span></div>
+      <div class="meter"><i id="bar" style="width:94.5%"></i></div>
+      <span class="band" id="band">Strong: top private colleges, core branches at government colleges</span>
+      <div style="margin-top:14px" class="field" >
+        <label for="cat">Category</label>
+        <select id="cat" style="grid-column:span 2;font:500 14px var(--f-body);padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+          <option value="0">OC (Open)</option>
+          <option value="4">BC / BCM</option>
+          <option value="6">MBC / DNC</option>
+          <option value="12">SC / SCA</option>
+          <option value="16">ST</option>
+        </select>
+      </div>
+      <p class="note" style="margin-top:10px">Reserved categories usually close lower than OC. The tool adds a rough allowance for your category; it is a guide, not a prediction.</p>
+    </div>
+    <div class="box">
+      <h3>Where this cutoff has usually reached</h3>
+      <p class="note" style="margin-top:4px">Based on 2025 closing marks and 2026 expected ranges for OC. Real cutoffs move by 1 to 3 marks each year.</p>
+      <div class="chances" id="chances"></div>
+    </div>
+  </div>
+  <div class="box" style="background:var(--marigold-soft);border-color:transparent">
+    <h3>Tamil Nadu benefits to check before counselling</h3>
+    <ul style="margin:8px 0 0;padding-left:18px">
+      <li><b>7.5% preferential reservation</b> for students who studied Class 6 to 12 in Tamil Nadu government schools, with tuition fees paid by the state.</li>
+      <li><b>First Graduate concession</b>: tuition fee waiver if no one in your family has a degree. Get the certificate from the tahsildar early.</li>
+      <li><b>Pudhumai Penn / Tamil Pudhalvan</b>: ₹1,000 a month for students from government schools in higher education. Confirm current eligibility on tn.gov.in.</li>
+      <li>CBSE and other board marks are <b>normalised</b> before ranking, so they are not at a disadvantage.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="panel" id="p-careers" hidden>
+  <div>
+    <h2>Engineering jobs: today and the next ten years</h2>
+    <p class="intro" style="margin-top:6px">Each card links a branch to real job roles, where those jobs are in Tamil Nadu, the skills employers ask for, and starting pay. The outlook tag is our reading of hiring trends in 2026.</p>
+  </div>
+  <div class="filters" id="ofilter" aria-label="Filter by outlook">
+    <button class="chip" aria-pressed="true" data-o="all">All branches</button>
+    <button class="chip" aria-pressed="false" data-o="rise">Fast growing</button>
+    <button class="chip" aria-pressed="false" data-o="steady">Steady demand</button>
+    <button class="chip" aria-pressed="false" data-o="cool">Selective, choose with care</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note">Salary figures are typical fresher CTC ranges in ₹ lakh per year (LPA) for 2025–26 campus hiring. Top colleges and product companies pay well above these; many service roles start near the lower end.</p>
+</section>
+
+<!-- EXAMS -->
+<section class="panel" id="p-exams" hidden>
+  <div>
+    <h2>Entrance exams and the scores that matter</h2>
+    <p class="intro" style="margin-top:6px">Most Tamil Nadu students apply to TNEA plus two or three national or private exams. Write JEE Main even if you plan on TNEA: it opens NIT Trichy, IIITs and many private colleges.</p>
+  </div>
+  <div class="seg" id="efilter">
+    <button class="chip" aria-pressed="true" data-s="ug">After Class 12 (B.E./B.Tech)</button>
+    <button class="chip" aria-pressed="false" data-s="pg">After graduation (M.E., jobs)</button>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Exam</th><th>Leads to</th><th>Typical timing</th><th>Eligibility</th><th>Score to aim for</th></tr></thead>
+    <tbody id="etable"></tbody>
+  </table></div>
+  <p class="note">Score targets are indicative for General / OC candidates aiming at the best-known colleges, based on 2025–26 closing ranks. Always check the official notification for the year you apply.</p>
+</section>
+
+<!-- COLLEGES -->
+<section class="panel" id="p-colleges" hidden>
+  <div>
+    <h2>Engineering colleges in Tamil Nadu</h2>
+    <p class="intro" style="margin-top:6px">Grouped by how you get in. Fees are approximate per year for tuition only.</p>
+  </div>
+  <div class="filters" id="cfilter">
+    <button class="chip" aria-pressed="true" data-r="all">All</button>
+    <button class="chip" aria-pressed="false" data-r="National">National (JEE)</button>
+    <button class="chip" aria-pressed="false" data-r="TNEA Govt">TNEA government</button>
+    <button class="chip" aria-pressed="false" data-r="TNEA Aided/Private">TNEA aided &amp; private</button>
+    <button class="chip" aria-pressed="false" data-r="Deemed">Deemed universities</button>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>College</th><th>City</th><th>Admission route</th><th>What it takes (CSE, OC)</th><th>Known for</th><th>Fee / yr</th></tr></thead>
+    <tbody id="ctable"></tbody>
+  </table></div>
+</section>
+
+<!-- ADVISOR -->
+<section class="panel" id="p-advisor" hidden>
+  <div>
+    <h2>Find a branch that suits you</h2>
+    <p class="intro" style="margin-top:6px">Pick everything that sounds like you. Choose by interest first, then by college; a strong student in a branch they enjoy usually does better than an unhappy student in CSE.</p>
+  </div>
+  <div class="box q">
+    <h3>What do you enjoy?</h3>
+    <div class="opts" id="likes"></div>
+    <h3 style="margin-top:8px">What kind of work day do you want?</h3>
+    <div class="opts" id="days"></div>
+  </div>
+  <div class="box result" id="advice"></div>
+</section>
+
+<!-- ROADMAP -->
+<section class="panel" id="p-road" hidden>
+  <div>
+    <h2>From Class 11 to your first engineering job</h2>
+    <p class="intro" style="margin-top:6px">The order matters. Dates follow the usual yearly calendar; check exact dates each year.</p>
+  </div>
+  <div class="road">
+    <div class="step"><div><div class="when">CLASS 11 · JUNE–MARCH</div><h3>Build the base</h3><ul><li>Pick Maths–Physics–Chemistry (add Computer Science or Biology if you like).</li><li>Class 11 concepts are about 40% of JEE. Do not skip them for board practice.</li><li>Decide if you will prepare for JEE seriously or focus on Class 12 marks for TNEA.</li></ul></div></div>
+    <div class="step"><div><div class="when">CLASS 12 · OCT–JAN</div><h3>Register for exams</h3><ul><li>JEE Main Session 1 form (Oct–Nov), sit in January.</li><li>VITEEE, SRMJEEE, BITSAT, Amrita AEEE forms open Nov–Feb.</li><li>Keep community, nativity and income certificates ready.</li></ul></div></div>
+    <div class="step"><div><div class="when">CLASS 12 · MARCH–MAY</div><h3>Boards and entrance exams</h3><ul><li>TN board exams in March. Maths carries 100 of your 200 TNEA cutoff.</li><li>JEE Main Session 2 in April, JEE Advanced in May if you qualify.</li><li>Register for TNEA on tneaonline.org as soon as it opens (usually May).</li></ul></div></div>
+    <div class="step"><div><div class="when">JUNE–AUGUST</div><h3>Counselling</h3><ul><li>JoSAA rounds for IIT, NIT, IIIT (June–July).</li><li>TNEA rank list (late June) and online choice filling (July–August).</li><li>Fill many choices in true order of preference. Use previous years' cutoffs on cutoff.tneaonline.org.</li></ul></div></div>
+    <div class="step"><div><div class="when">B.E. YEARS 1–2</div><h3>Learn beyond the syllabus</h3><ul><li>Keep CGPA above 7.5; many recruiters filter on it.</li><li>Learn one programming language well (Python or C++) whatever your branch.</li><li>Join a club: robotics, SAE, coding, IEEE student branch.</li></ul></div></div>
+    <div class="step"><div><div class="when">B.E. YEARS 3–4</div><h3>Internships and projects</h3><ul><li>Apply to internships at Chennai, Coimbatore and Hosur companies; Naan Mudhalvan courses add free industry training.</li><li>Build two or three real projects you can explain in an interview.</li><li>Decide: campus job, GATE for M.Tech/PSU, or study abroad (GRE/IELTS).</li></ul></div></div>
+    <div class="step"><div><div class="when">FINAL YEAR ONWARD</div><h3>Choose your launch</h3><ul><li>Campus placement or off-campus drives.</li><li>GATE (February) for IIT M.Tech and PSU jobs; TNPSC AE for state government roles.</li><li>Keep learning: certifications in cloud, VLSI tools, PLC/automation or design software.</li></ul></div></div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="panel" id="p-future" hidden>
+  <div>
+    <h2>Where Tamil Nadu's engineering jobs are heading</h2>
+    <p class="intro" style="margin-top:6px">Tamil Nadu is now India's top electronics exporter and is pushing hard into semiconductors, EVs and renewables. That shifts demand toward ECE, EEE, Mechatronics and manufacturing-minded engineers, alongside software.</p>
+  </div>
+  <div class="stats">
+    <div class="box stat"><div class="n">$14.65 bn</div><p>Tamil Nadu electronics exports in 2025, up from $1.65 bn in 2021.</p></div>
+    <div class="box stat"><div class="n">69%</div><p>Share of jobs from the second tranche of India's electronics component scheme (ECMS) that came to Tamil Nadu.</p></div>
+    <div class="box stat"><div class="n">50%</div><p>Minimum share of Tamil Nadu residents required in the workforce of projects under the TN Semiconductor Ecosystem Scheme 2026.</p></div>
+    <div class="box stat"><div class="n">~1.5 lakh</div><p>Engineers graduating in Tamil Nadu each year. Skills, not just the degree, decide who gets the good jobs.</p></div>
+  </div>
+  <h3>Industrial hubs and what they hire for</h3>
+  <div class="hubs" id="hubs"></div>
+  <div class="box">
+    <h3>What this means for your choice</h3>
+    <ul style="margin:8px 0 0;padding-left:18px">
+      <li><b>Software is still the largest employer</b>, but entry-level coding jobs are being reshaped by AI tools. Strong fundamentals, AI/ML and cloud skills matter more than the CSE label.</li>
+      <li><b>ECE with VLSI or embedded skills</b> is the strongest non-software bet in Tamil Nadu right now, given chip assembly, electronics and phone manufacturing around Chennai, Sriperumbudur and Krishnagiri.</li>
+      <li><b>EEE and Mechanical</b> are reviving through EVs, batteries, wind and solar, and factory automation. Add coding and controls skills to stand out.</li>
+      <li><b>Civil</b> has steady government and infrastructure work (Chennai Metro, highways, ports) but lower private starting pay.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Check before you decide.</b> Cutoffs, fees and dates change every year. Official sources: tneaonline.org and cutoff.tneaonline.org (TNEA), josaa.nic.in (IIT/NIT), jeemain.nta.nic.in, gate.iitm.ac.in (GATE 2027 hosts vary), tnpsc.gov.in. Figures here were compiled in October 2026 from public reports, including:
+    <ul>
+      <li>Collegedunia and Careers360 TNEA and JoSAA cutoff analyses (2025 closing marks, 2026 expected ranges)</li>
+      <li>Swarajya, Feb 2026: TN electronics exports and ECMS jobs share</li>
+      <li>Business Today, 16 Oct 2026: Tamil Nadu Semiconductor Ecosystem Scheme 2026</li>
+      <li>Taggd India Decoding Jobs Report 2026: semiconductor workforce demand</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function show(id){
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===id));
+  document.querySelectorAll('section.panel').forEach(s=>s.hidden=s.id!=='p-'+id);
+  try{localStorage.setItem('tnec-tab',id)}catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.p);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+let start=(location.hash||'').slice(1);
+if(!tabs.some(b=>b.dataset.p===start)){try{start=localStorage.getItem('tnec-tab')||'calc'}catch(e){start='calc'}}
+if(!tabs.some(b=>b.dataset.p===start))start='calc';
+show(start);
+
+/* ---------- calculator ---------- */
+const targets=[
+ {nm:"CEG Anna University, Chennai",br:"CSE / ECE",cut:199.3},
+ {nm:"MIT Anna University, Chennai",br:"CSE / ECE",cut:198.8},
+ {nm:"PSG College of Technology, Coimbatore",br:"CSE",cut:198.0},
+ {nm:"SSN College of Engineering, Chennai",br:"CSE",cut:197.0},
+ {nm:"GCT Coimbatore",br:"CSE / ECE",cut:196.0},
+ {nm:"CEG Anna University",br:"EEE",cut:197.5},
+ {nm:"Thiagarajar College of Engg., Madurai",br:"CSE",cut:194.5},
+ {nm:"Kumaraguru / CIT Coimbatore",br:"CSE / ECE",cut:191.0},
+ {nm:"CEG / MIT Anna University",br:"Mechanical / Civil / Aero / Production",cut:190.0},
+ {nm:"Govt. colleges (Salem, Tirunelveli, Bargur)",br:"CSE / ECE",cut:186.0},
+ {nm:"Good private colleges (Rajalakshmi, Sri Sairam, Velammal)",br:"CSE / AI-DS",cut:182.0},
+ {nm:"Anna University regional campuses",br:"Core branches",cut:172.0},
+ {nm:"Established private colleges",br:"Core branches",cut:155.0},
+ {nm:"Most TNEA colleges with seats left after Round 3",br:"Various",cut:120.0}
+];
+const ids=['m','p','c'];
+function sync(src,dst){const v=Math.max(0,Math.min(100,+src.value||0));src.value=v;dst.value=v;calc()}
+ids.forEach(k=>{
+  const r=document.getElementById(k),n=document.getElementById(k+'n');
+  r.addEventListener('input',()=>sync(r,n));
+  n.addEventListener('input',()=>sync(n,r));
+});
+document.getElementById('cat').addEventListener('change',calc);
+function calc(){
+  const m=+document.getElementById('m').value,p=+document.getElementById('p').value,c=+document.getElementById('c').value;
+  const cut=m+p/2+c/2;const allow=+document.getElementById('cat').value;
+  document.getElementById('cut').textContent=cut.toFixed(1);
+  document.getElementById('bar').style.width=(cut/2)+'%';
+  const eff=cut+allow;
+  let band='Below 120: aim for TNEA supplementary rounds, diploma lateral entry or improve via re-exam';
+  if(eff>=198)band='Excellent: top branches at CEG, MIT, PSG Tech are realistic';
+  else if(eff>=192)band='Very strong: premier colleges, most branches';
+  else if(eff>=185)band='Strong: top private colleges, core branches at government colleges';
+  else if(eff>=170)band='Good: government and well-known private colleges';
+  else if(eff>=140)band='Fair: many private colleges, choose college quality carefully';
+  else if(eff>=120)band='Entry level: seats available, compare placement records closely';
+  document.getElementById('band').textContent=band;
+  const list=document.getElementById('chances');list.innerHTML='';
+  targets.slice().sort((a,b)=>b.cut-a.cut).forEach(t=>{
+    const d=eff-t.cut;let cls='p-low',lab='Reach';
+    if(d>=0.5){cls='p-good';lab='Likely'}else if(d>=-2){cls='p-mid';lab='Borderline'}
+    const el=document.createElement('div');el.className='chance';
+    el.innerHTML=`<div><div class="nm">${t.nm}</div><div class="br">${t.br} · OC closed near <span class="mono">${t.cut.toFixed(1)}</span></div></div><span class="pill ${cls}">${lab}</span>`;
+    list.appendChild(el);
+  });
+}
+calc();
+
+/* ---------- careers ---------- */
+const careers=[
+ {b:"Computer Science, IT, AI & Data Science",o:"rise",ol:"Fast growing, crowded",
+  roles:"Software developer, AI/ML engineer, data engineer, cloud/DevOps, cybersecurity analyst",
+  hubs:"Chennai OMR & Sholinganallur IT corridor, Coimbatore, Madurai & Trichy ELCOT parks",
+  emp:"TCS, Zoho, Freshworks, Infosys, Cognizant, PayPal, global capability centres",
+  pay:"3.5 – 8 (service) · 10 – 40+ (product)",
+  skills:["DSA","Python","Cloud","GenAI tools","System design"],
+  future:"Seats have exploded, so the degree alone is no longer enough. AI is automating routine coding; employers now pay for problem solving, AI/ML depth, security and cloud. Cybersecurity and data engineering are short of people."},
+ {b:"Electronics & Communication (VLSI, Embedded)",o:"rise",ol:"Fast growing",
+  roles:"VLSI design/verification engineer, embedded firmware engineer, semiconductor process & test engineer, telecom/5G engineer",
+  hubs:"Sriperumbudur–Oragadam electronics belt, Krishnagiri–Hosur (Tata Electronics), Chennai chip design centres",
+  emp:"Tata Electronics, Foxconn, Pegatron, Qualcomm, Texas Instruments, Intel, Renesas, Bosch",
+  pay:"4 – 8 (manufacturing) · 10 – 25 (chip design)",
+  skills:["Verilog / SystemVerilog","Embedded C","PCB design","RTOS","Electronics testing"],
+  future:"Tamil Nadu is India's largest electronics exporter and is building semiconductor assembly and test capacity. VLSI and embedded skills are in short supply nationally. This is the strongest non-software branch for the next decade."},
+ {b:"Electrical & Electronics (EV, power, renewables)",o:"rise",ol:"Fast growing",
+  roles:"EV powertrain & battery engineer, power electronics engineer, solar/wind project engineer, grid & substation engineer",
+  hubs:"Hosur & Chennai EV cluster, Thoothukudi (EV, green hydrogen), wind belt in Tirunelveli–Kanyakumari",
+  emp:"Ola Electric, Ather, TVS, Hyundai, VinFast, Siemens, ABB, TANGEDCO, Suzlon, Vestas",
+  pay:"4 – 9 · higher in EV R&D",
+  skills:["Power electronics","MATLAB/Simulink","Battery systems","PLC","Embedded C"],
+  future:"EVs, battery storage, rooftop solar and offshore wind are expanding fast in Tamil Nadu. EEE graduates who add embedded and control skills are well placed."},
+ {b:"Mechanical, Mechatronics & Robotics",o:"steady",ol:"Steady, reviving",
+  roles:"Design engineer (CAD/CAE), manufacturing & quality engineer, automation & robotics engineer, EV vehicle engineer",
+  hubs:"Chennai auto corridor (Oragadam, Irungattukottai), Hosur, Coimbatore pumps & motors",
+  emp:"Hyundai, Renault-Nissan, Daimler, Ashok Leyland, TVS, Royal Enfield, L&T, Caterpillar",
+  pay:"3.5 – 7 · 8 – 15 in design/R&D",
+  skills:["SolidWorks/CATIA","Ansys","GD&T","Robotics","Python for automation"],
+  future:"Chennai is called the 'Detroit of India'. The shift to EVs and smart factories means mechanical engineers who also understand electronics and software (mechatronics) are preferred."},
+ {b:"Civil & Infrastructure",o:"steady",ol:"Steady",
+  roles:"Site/structural engineer, BIM modeller, transportation & metro engineer, water and environmental engineer",
+  hubs:"Chennai Metro Phase 2, highways, Chennai & Thoothukudi ports, smart city projects",
+  emp:"L&T, Shapoorji, Afcons, CMRL, TN PWD & Highways (via TNPSC), consultancies",
+  pay:"3 – 6 · government roles via TNPSC AE",
+  skills:["AutoCAD","STAAD / ETABS","BIM (Revit)","Surveying","Project management"],
+  future:"Infrastructure spending stays high, and climate-resilient design (floods, water) is a growing specialty. Private starting pay is modest; GATE and TNPSC open stable government careers."},
+ {b:"Aeronautical, Aerospace & Drone",o:"steady",ol:"Niche, growing",
+  roles:"Aircraft MRO engineer, drone design engineer, structural analyst, space-tech engineer",
+  hubs:"TN Defence Industrial Corridor (Chennai, Hosur, Salem, Coimbatore, Trichy), Kulasekarapattinam ISRO spaceport",
+  emp:"HAL, ISRO, Garuda Aerospace, Agnikul, Collins Aerospace, Airbus suppliers",
+  pay:"4 – 8",
+  skills:["CFD","CATIA","Composites","Drone flight systems"],
+  future:"The defence corridor and the new spaceport near Thoothukudi bring long-term work, but seats are few and jobs need extra skills. Best for students with a real passion for flight."},
+ {b:"Instrumentation, Production & Industrial",o:"steady",ol:"Steady",
+  roles:"Control & automation engineer, process instrumentation engineer, production planning, lean/Six Sigma",
+  hubs:"Chennai & Hosur factories, Thoothukudi & Cuddalore process plants",
+  emp:"Honeywell, Emerson, Yokogawa, Saint-Gobain, TI Cycles, process industries",
+  pay:"3.5 – 7",
+  skills:["PLC/SCADA","DCS","Industrial IoT","Lean manufacturing"],
+  future:"Every new factory needs automation. These branches pair well with Industry 4.0 skills and are less crowded than CSE."},
+ {b:"Chemical, Petroleum & Materials",o:"cool",ol:"Selective",
+  roles:"Process engineer, green hydrogen & battery materials engineer, safety engineer",
+  hubs:"Manali (Chennai), Cuddalore, Thoothukudi green-hydrogen projects",
+  emp:"CPCL, IOCL, Reliance, battery and specialty chemical makers",
+  pay:"4 – 9 · PSUs via GATE pay more",
+  skills:["Aspen HYSYS","Process safety","Electrochemistry"],
+  future:"Fewer openings than electronics or software, but green hydrogen, batteries and specialty chemicals are creating new roles. GATE scores matter a lot for PSU jobs."},
+ {b:"Biotechnology & Biomedical",o:"cool",ol:"Selective, needs higher study",
+  roles:"Medical device engineer, bioprocess engineer, clinical research, healthcare data analyst",
+  hubs:"Chennai medical devices & pharma, TICEL Bio Park, Coimbatore hospitals",
+  emp:"Siemens Healthineers, Philips, Biocon, Trivitron, contract research firms",
+  pay:"3 – 6 · much higher after M.Tech/MS",
+  skills:["Bioinformatics","Medical device regulation","Python","Lab techniques"],
+  future:"Good long-term field, but most strong jobs ask for a master's degree or research. Choose it if you are ready for higher studies."}
+];
+function renderCards(f){
+  const box=document.getElementById('cards');box.innerHTML='';
+  careers.filter(c=>f==='all'||c.o===f).forEach(c=>{
+    const d=document.createElement('article');d.className='card';
+    d.innerHTML=`<div class="top"><h3>${c.b}</h3><span class="out o-${c.o}">${c.ol}</span></div>
+    <dl class="kv"><dt>Roles</dt><dd>${c.roles}</dd><dt>TN hubs</dt><dd>${c.hubs}</dd><dt>Employers</dt><dd>${c.emp}</dd><dt>Fresher pay</dt><dd class="mono">₹${c.pay} LPA</dd></dl>
+    <div class="tags">${c.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+    <details class="more"><summary>Future outlook</summary><p>${c.future}</p></details>`;
+    box.appendChild(d);
+  });
+}
+function chipGroup(id,attr,fn){
+  const g=document.getElementById(id);
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr]);});
+}
+chipGroup('ofilter','o',renderCards);renderCards('all');
+
+/* ---------- exams ---------- */
+const exams={ug:[
+ ["TNEA",true,"Govt, aided & private colleges in TN (~2 lakh seats)","Apply May, rank list late June, counselling July–Aug","TN-domiciled; 12th with Maths, Physics, Chemistry. No entrance exam","Cutoff 195+ for CEG/MIT/PSG CSE; 185+ for good branches at top colleges"],
+ ["JEE Main (NTA)",false,"NITs (incl. NIT Trichy), IIITs, IIITDM Kancheepuram, SASTRA, SRM/VIT backup","Jan & April sessions","12th with PCM; 75% in 12th for NIT/IIIT (65% SC/ST) or top 20 percentile","99.5+ percentile (rank under ~1,500) for NIT Trichy CSE; 97+ for core branches at good NITs"],
+ ["JEE Advanced",false,"IITs incl. IIT Madras","May","Top ~2.5 lakh JEE Main qualifiers","IIT Madras CSE closes in the top ~150 ranks; core branches up to ~4,000–6,000"],
+ ["VITEEE",true,"VIT Vellore & Chennai","April","60% PCM in 12th","Rank under ~10,000 for CSE at Vellore in Category 1 fees"],
+ ["SRMJEEE",true,"SRM Kattankulathur & other campuses","April & June phases","60% PCM in 12th","Rank under ~10,000 for core CSE at Kattankulathur"],
+ ["Amrita AEEE",true,"Amrita Coimbatore, Chennai","Jan & April","60% PCM in 12th","Rank under ~5,000 for CSE at Coimbatore"],
+ ["SASTRA admission",true,"SASTRA, Thanjavur","May–June","Merit list blends 12th marks and JEE Main score","Strong 12th marks (95%+) plus a solid JEE Main percentile"],
+ ["BITSAT",false,"BITS Pilani, Goa, Hyderabad","May–June","75% PCM aggregate in 12th","~330+/390 for Pilani CSE"],
+ ["Polytechnic → Lateral entry (TNLEA)",true,"2nd year B.E. in TN colleges","After diploma","Diploma in engineering","Diploma marks decide rank. A practical, lower-cost path"]
+],pg:[
+ ["GATE",false,"M.Tech at IITs/NITs, PSU jobs (BHEL, NLC, IOCL, NTPC), PhD","February","B.E./B.Tech (final year can apply)","Score 700+ / top 1–2% for IIT M.Tech and PSU interviews"],
+ ["CEETA-PG",true,"M.E./M.Tech at Anna University & TN colleges","March","B.E./B.Tech","Higher marks for CEG/MIT; most TN colleges admit at modest scores"],
+ ["TANCET",true,"MBA and MCA in TN colleges","Feb–March","Degree with 50% (45% reserved)","90+ percentile for top TN B-schools"],
+ ["TNPSC Combined Engineering Services",true,"Assistant Engineer jobs in PWD, Highways, TANGEDCO, Water","As notified","B.E. in relevant branch; Tamil eligibility test","Highly competitive; Tamil paper is mandatory"],
+ ["UPSC ESE (IES)",false,"Railways, CPWD, defence engineering services","Prelims Feb","B.E./B.Tech","Top ~600 nationally across branches"],
+ ["GRE / IELTS / TOEFL",false,"MS abroad (US, Germany, Canada)","Anytime","Final year or graduate","GRE 315+, IELTS 7+ for good universities"]
+]};
+function renderExams(s){
+  document.getElementById('etable').innerHTML=exams[s].map(e=>`<tr><td><b>${e[0]}</b>${e[1]?'<span class="tn">TN</span>':''}</td><td>${e[2]}</td><td>${e[3]}</td><td>${e[4]}</td><td>${e[5]}</td></tr>`).join('');
+}
+chipGroup('efilter','s',renderExams);renderExams('ug');
+
+/* ---------- colleges ---------- */
+const colleges=[
+ ["IIT Madras","Chennai","National","JEE Advanced","Top ~150 AIR for CSE","India's #1 engineering institute (NIRF); research, startups","~₹2.2 L"],
+ ["NIT Tiruchirappalli","Trichy","National","JEE Main · JoSAA","Rank ~1,450 (other state) for CSE in 2025; TN home-state quota closes later","Top NIT; strong core & CSE placements","~₹1.5 L"],
+ ["IIITDM Kancheepuram","Chennai","National","JEE Main · JoSAA","Rank ~8,000–12,000","Design & manufacturing focus, smart manufacturing","~₹1.6 L"],
+ ["IIIT Tiruchirappalli","Trichy","National","JEE Main · JoSAA","Rank ~20,000–28,000","CSE & ECE only","~₹1.9 L"],
+ ["CEG, Anna University","Chennai","TNEA Govt","TNEA","~199.5 cutoff","Oldest technical college in India (1794); top TNEA choice","~₹50 K"],
+ ["MIT, Anna University","Chennai","TNEA Govt","TNEA","~199 cutoff","Aeronautical, automobile, electronics, instrumentation","~₹50 K"],
+ ["ACT, Anna University","Chennai","TNEA Govt","TNEA","~197–198 for IT","Chemical, textile, food & biotech technology","~₹50 K"],
+ ["Govt. College of Technology","Coimbatore","TNEA Govt","TNEA","~196 cutoff","Strong government college in western TN","~₹25 K"],
+ ["Govt. Colleges of Engg. (Salem, Tirunelveli, Bargur, Karaikudi)","Various","TNEA Govt","TNEA","~185–190","Low fees, solid core branches","~₹25 K"],
+ ["PSG College of Technology","Coimbatore","TNEA Aided/Private","TNEA","~198 cutoff","Industry links, manufacturing & CSE","~₹50 K–1.6 L"],
+ ["Thiagarajar College of Engg.","Madurai","TNEA Aided/Private","TNEA","~194–195","Best in south TN","~₹50 K–1.2 L"],
+ ["SSN College of Engineering","Chennai","TNEA Aided/Private","TNEA","~197 cutoff","Strong placements, research culture","~₹1.5 L"],
+ ["Kumaraguru / Coimbatore Inst. of Tech.","Coimbatore","TNEA Aided/Private","TNEA","~190–192","Industry-focused, good core placements","~₹55 K–1.5 L"],
+ ["Rajalakshmi, Sri Sairam, Velammal, St. Joseph's","Chennai","TNEA Aided/Private","TNEA","~180–188","Large private colleges with IT recruiters","~₹85 K–1.5 L"],
+ ["VIT","Vellore / Chennai","Deemed","VITEEE","Rank under ~10,000 (Category 1)","Huge recruiter base; fee depends on rank","~₹1.9–4.5 L"],
+ ["SRM Institute of Sci. & Tech.","Kattankulathur","Deemed","SRMJEEE","Rank under ~10,000","Large campus, many specialisations","~₹2.5–4.5 L"],
+ ["Amrita Vishwa Vidyapeetham","Coimbatore / Chennai","Deemed","AEEE / JEE Main","Rank under ~5,000","Research, cybersecurity, AI","~₹3–4.5 L"],
+ ["SASTRA","Thanjavur","Deemed","12th marks + JEE Main","High board % plus good JEE score","Good value, disciplined academics","~₹1.5–2 L"],
+ ["Shiv Nadar University Chennai, Sathyabama, Karunya","Various","Deemed","Own tests / 12th marks","Varies","Check placements and accreditation carefully","~₹1.5–3.5 L"]
+];
+function renderColleges(r){
+  document.getElementById('ctable').innerHTML=colleges.filter(c=>r==='all'||c[2]===r).map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td><td class="mono">${c[6]}</td></tr>`).join('');
+}
+chipGroup('cfilter','r',renderColleges);renderColleges('all');
+
+/* ---------- advisor ---------- */
+const likes=[
+ ["code","Coding, apps and puzzles",{cse:3,ece:1}],
+ ["ai","AI, data and statistics",{cse:3,ece:1,bio:1}],
+ ["gadget","Circuits, gadgets, phones",{ece:3,eee:1}],
+ ["energy","Electricity, EVs, solar power",{eee:3,mech:1}],
+ ["machine","Engines, bikes, how machines work",{mech:3,aero:1,eee:1}],
+ ["robot","Robots and automation",{mech:2,ece:2,inst:2}],
+ ["build","Buildings, bridges, cities",{civil:3}],
+ ["fly","Aircraft, drones, rockets",{aero:3,mech:1}],
+ ["chem","Chemistry and materials",{chem:3,bio:1}],
+ ["health","Biology, health, medicine",{bio:3}]
+];
+const days=[
+ ["desk","At a desk with a computer",{cse:2,ece:1}],
+ ["lab","In a lab, testing and designing",{ece:2,bio:1,chem:1,aero:1}],
+ ["plant","On a factory or plant floor",{mech:2,inst:2,eee:1,chem:1}],
+ ["site","Outdoors on sites",{civil:2,eee:1}],
+ ["govt","Stable government job",{civil:2,eee:2,mech:1}]
+];
+const names={cse:"Computer Science / AI & Data Science",ece:"Electronics & Communication (VLSI, embedded)",eee:"Electrical & Electronics (EV, power)",mech:"Mechanical / Mechatronics",civil:"Civil Engineering",aero:"Aeronautical / Aerospace",inst:"Instrumentation & Control",chem:"Chemical Engineering",bio:"Biotechnology / Biomedical"};
+const why={cse:"Largest job market; compete on real skills, not just the degree.",ece:"Tamil Nadu's electronics and chip boom makes this the strongest core branch now.",eee:"EVs, batteries and renewables are expanding fast in Hosur, Chennai and the south.",mech:"Chennai auto belt plus automation; add coding to stand out.",civil:"Steady infrastructure and government (TNPSC, PSU) careers.",aero:"Defence corridor and the new spaceport; niche, needs passion.",inst:"Every new factory needs automation engineers; less crowded.",chem:"Green hydrogen and battery materials are new openings; GATE helps.",bio:"Rewarding long-term, but plan for a master's degree."};
+const sel=new Set(['code','gadget','desk']);
+function mk(id,list){
+  const g=document.getElementById(id);
+  list.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.id='opt-'+k;b.setAttribute('aria-pressed',sel.has(k));
+    b.addEventListener('click',()=>{sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));advise()});g.appendChild(b)});
+}
+mk('likes',likes);mk('days',days);
+function advise(){
+  const sc={};[...likes,...days].forEach(([k,,w])=>{if(sel.has(k))for(const b in w)sc[b]=(sc[b]||0)+w[b]});
+  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const box=document.getElementById('advice');
+  if(!top.length){box.innerHTML='<h3>Pick a few options above</h3><p class="note" style="margin-top:6px">Your top three matching branches will appear here.</p>';return}
+  box.innerHTML=`<div class="eyebrow">Your best matches</div><ol>${top.map(([b])=>`<li><b>${names[b]}</b><br><span class="note">${why[b]}</span></li>`).join('')}</ol>
+  <p class="note" style="margin-top:8px">Next step: open "Jobs &amp; branches" to compare these, then use the TNEA calculator to see which colleges offer them at your cutoff.</p>`;
+}
+advise();
+
+/* ---------- hubs ---------- */
+const hubs=[
+ ["Chennai: OMR, Guindy, Taramani","Software, AI, global capability centres, chip design",["CSE","IT","ECE"]],
+ ["Sriperumbudur – Oragadam","Phones, electronics, cars (Foxconn, Pegatron, Hyundai)",["ECE","Mech","EEE"]],
+ ["Hosur – Krishnagiri","EV two-wheelers, Tata Electronics, aerospace suppliers",["ECE","EEE","Mech"]],
+ ["Coimbatore","Pumps, motors, textiles machinery, IT parks, defence corridor",["Mech","EEE","CSE"]],
+ ["Thoothukudi – Tirunelveli","VinFast EV plant, green hydrogen, wind, port, ISRO spaceport nearby",["EEE","Chem","Aero"]],
+ ["Trichy – Madurai","BHEL, defence corridor node, ELCOT IT parks",["Mech","EEE","CSE"]]
+];
+document.getElementById('hubs').innerHTML=hubs.map(h=>`<div class="box hub"><h3>${h[0]}</h3><p>${h[1]}</p><div class="tags">${h[2].map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+})();
+</script>
+</body>
+</html>
